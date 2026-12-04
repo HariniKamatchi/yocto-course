@@ -1,0 +1,20 @@
+===== FILE: EXECUTABLE =====
+hello: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=20f7592da0a55ba298152f24bee3e662c32004e6, for GNU/Linux 3.7.0, not stripped
+===== FILE: SHARED LIBRARY =====
+libmessage.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=3e5540010e0b11d060446686ca4ef8ba6f0cf6e5, not stripped
+===== EXECUTABLE DEPENDENCIES =====
+ 0x0000000000000001 (NEEDED)             Shared library: [libmessage.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+===== SYMBOL IN EXECUTABLE =====
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+    73: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+===== SYMBOL IN SHARED LIBRARY =====
+     8: 00000000000005e4    32 FUNC    GLOBAL DEFAULT   11 print_message
+    64: 00000000000005e4    32 FUNC    GLOBAL DEFAULT   11 print_message
+===== C OUTPUT ROUTINE =====
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts@GLIBC_2.17 (2)
+    66: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts@GLIBC_2.17
+===== SHARED LIBRARY DEPENDENCY =====
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+===== RUNTIME SEARCH PATH =====
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]

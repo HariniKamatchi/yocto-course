@@ -1,0 +1,25 @@
+# Select the AArch64 cross-compilation toolchain
+export CROSS_COMPILE=aarch64-linux-gnu-
+
+# Clean and build
+make clean
+make
+
+# Verify executable and shared library architecture
+file hello
+file libmessage.so
+
+# Check executable dependencies
+aarch64-linux-gnu-readelf -d hello
+
+# Check print_message symbol in executable and shared library
+aarch64-linux-gnu-readelf -Ws hello | grep print_message
+aarch64-linux-gnu-readelf -Ws libmessage.so | grep print_message
+
+# Check libc usage in shared library
+aarch64-linux-gnu-readelf -Ws libmessage.so | grep puts
+aarch64-linux-gnu-readelf -d libmessage.so | grep NEEDED
+
+# Check runtime library search path
+aarch64-linux-gnu-readelf -d hello | grep -E 'RUNPATH|RPATH'
+
